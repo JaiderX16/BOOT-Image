@@ -1,0 +1,515 @@
+/* ══════════════════════════════════════════════════════════════════
+   MEMORIA SPOT UI — PALETA OFICIAL APPLE SWIFTUI & VARIABLES GLOBALES
+   Extraído de la especificación Apple Human Interface Guidelines
+   ══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── 🍎 Apple System Colors (Default Light) ───────────────────────── */
+  --apple-red: #FF3B30;               /* Apple System Red Light */
+  --apple-orange: #FF9500;            /* Apple System Orange Light */
+  --apple-yellow: #FFCC00;            /* Apple System Yellow Light */
+  --apple-green: #34C759;             /* Apple System Green Light */
+  --apple-mint: #00C7BE;              /* Apple System Mint Light */
+  --apple-teal: #30B0C7;              /* Apple System Teal Light */
+  --apple-cyan: #32ADE6;              /* Apple System Cyan Light */
+  --apple-blue: #007AFF;              /* Apple System Blue Light (Official) */
+  --apple-indigo: #5856D6;            /* Apple System Indigo Light */
+  --apple-purple: #AF52DE;            /* Apple System Purple Light */
+  --apple-pink: #FF2D55;              /* Apple System Pink Light */
+  --apple-brown: #A2845E;             /* Apple System Brown Light */
+
+  /* ── Apple Increased Contrast (Light) ────────────────────────────── */
+  --apple-red-contrast: #E9152D;
+  --apple-orange-contrast: #C55300;
+  --apple-yellow-contrast: #A16A00;
+  --apple-green-contrast: #008932;
+  --apple-mint-contrast: #008575;
+  --apple-teal-contrast: #008198;
+  --apple-cyan-contrast: #007EAE;
+  --apple-blue-contrast: #1E6EF4;
+  --apple-indigo-contrast: #564ADE;
+  --apple-purple-contrast: #B02FC2;
+  --apple-pink-contrast: #E7124D;
+  --apple-brown-contrast: #956D51;
+
+  /* ── Geometría Concéntrica ───────────────────────────────────────── */
+  --ui-pad: 6px;
+  --ui-btn: 44px;
+  --ui-dock-radius: 28px;
+  --ui-panel-radius: 28px;
+  --ui-inner-radius: 16px;
+  --ui-chip-radius: 8px;
+
+  /* ── Superficies y Fondos (Apple Liquid Glass — Edición Ultra-Translúcida) ── */
+  --canvas-bg: #f5f5f7;
+  --canvas-text: #1d1d1f;
+  --ui-field: var(--canvas-bg);                   /* Base canvas / lienzo */
+  --spot-bg: var(--ui-field);
+
+  /* Capa 01 (Z-1) — Cristal Líquido Base: 50% blanco, refracción profunda */
+  --glass-layer-1: rgba(250, 250, 252, 0.40);       /* transparencias espejo del modo oscuro */
+  --glass-layer-1-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.90), inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 24px 48px -16px rgba(0, 0, 0, 0.35);
+
+  /* Capa 02 (Z-2) — Sub-Contenedor Elevado: 65% alabastro, separación óptica */
+  --glass-layer-2: rgba(250, 250, 252, 0.50);
+  --glass-layer-2-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.85), 0 12px 28px -8px rgba(0, 0, 0, 0.06);
+
+  /* Capa 03 (Z-3) — Pozo Óptico / Bento Well: 76% cuarzo suave */
+  --glass-layer-3: rgba(255, 255, 255, 0.30);
+  --glass-layer-3-shadow: inset 0 1px 2px 0 rgba(0, 0, 0, 0.06), inset 0 -1px 0 0 rgba(255, 255, 255, 0.70);
+
+  /* Capa 04 (Z-4) — Superficie Táctil / Control Dock: 88% perla */
+  --glass-layer-4: rgba(255, 255, 255, 0.40);
+  --glass-layer-4-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 1), 0 8px 18px -4px rgba(0, 0, 0, 0.05);
+
+  /* Capa 05 (Z-5) — Núcleo de Anclaje Premium: 94% platino */
+  --glass-layer-5: rgba(228, 228, 231, 0.94);
+  --glass-layer-5-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.90), 0 4px 10px rgba(0, 0, 0, 0.05);
+
+  /* ── Mapeo Semántico SPOT a Capas de Cristal Líquido ────────────── */
+  --glass-bg: var(--glass-layer-1);              /* Shell, sidebar flotante, frame */
+  --glass-bg-strong: var(--glass-layer-2);       /* Modales, popovers, dropdowns, sheets */
+  --ui-inset: var(--glass-layer-3);              /* Pozos, bento wells, contadores */
+  --ui-surface-btn: var(--glass-layer-4);        /* Docks, botones y pastillas táctiles */
+  --ui-anchor: var(--glass-layer-5);             /* Inputs activos, píldoras de comando, badges */
+
+  /* Interacción y hover */
+  --ui-surface-btn-hover: rgba(255, 255, 255, 0.55);
+  --ui-inset-hover: rgba(0, 0, 0, 0.03);
+  --ui-hover: rgba(0, 0, 0, 0.04);
+  --ui-pressed: rgba(0, 0, 0, 0.08);
+
+  /* ── Bordes y Separadores (Light Crystal Edges) ──────────────────── */
+  --glass-border: rgba(255, 255, 255, 0.60);        /* Filo luminoso del cristal (iOS) */
+  --glass-border-strong: rgba(0, 0, 0, 0.12);
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-field: rgba(0, 0, 0, 0.10);
+  --border-field-hover: rgba(0, 0, 0, 0.18);
+  --ui-divider: rgba(0, 0, 0, 0.08);
+
+  /* ── Luces, Sombras y Filtros (Light Refraction) ─────────────────── */
+  --glass-highlight: rgba(255, 255, 255, 0.85);   /* Bisel reflectante superior */
+  --glass-highlight-bottom: rgba(255, 255, 255, 0.20); /* Reflejo inferior */
+  --glass-depth: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+  --glass-shadow: var(--glass-layer-1-shadow);
+  --glass-card-shadow: var(--glass-layer-2-shadow);
+  --modal-shadow: var(--glass-layer-2-shadow);
+  --ui-surface-btn-shadow: var(--glass-layer-4-shadow);
+  --ui-inset-shadow: var(--glass-layer-3-shadow);
+  --ui-anchor-shadow: var(--glass-layer-5-shadow);
+
+  --glass-specular-top: inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+  --glass-specular-line: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  --glass-specular-left: linear-gradient(180deg, rgba(255, 255, 255, 0.85), transparent 65%, rgba(255, 255, 255, 0.20));
+  --glass-blur: 12px;
+
+  /* Material Liquid Glass (iOS): el cristal aclara y satura lo que queda detrás */
+  --glass-backdrop-saturate: 190%;
+  --glass-backdrop-brightness: 1.12;
+  --glass-mobile-backdrop: blur(8px) saturate(190%) brightness(1.12);
+
+  /* ── Capas de superficie (mismo orden en claro y oscuro) ─────────────
+     Capa 1: fondo de un panel de cristal (chat, búsqueda, sidebar, modal)
+     Capa 2: controles sobre la capa 1 (dock, input, botón enviar, pastillas)
+     Capa 3: lo que va sobre la capa 2 (pestaña activa, opción seleccionada)
+     Dentro de un panel de cristal, index.css asigna estas capas solo. */
+  --surface-1: var(--glass-bg);
+  --surface-2: rgba(255, 255, 255, 0.22);
+  --surface-2-hover: rgba(255, 255, 255, 0.32);
+  --surface-2-border: rgba(255, 255, 255, 0.35);
+  --surface-3: rgba(255, 255, 255, 0.60);
+  --glass-saturate: 150%;
+  --overlay-bg: rgba(0, 0, 0, 0.25);
+
+  /* ── Tipografía y Textos (Light Contrast WCAG AA/AAA) ────────────── */
+  --ui-ink: var(--canvas-text);                   /* #1d1d1f Apple Onyx */
+  --text-primary: var(--ui-ink);
+  --ui-ink-2: #3A3A3C;                           /* Apple Secondary (8.5:1) */
+  --text-secondary: var(--ui-ink-2);
+  --ui-ink-3: #6E6E73;                           /* Apple Tertiary (5.2:1) */
+  --text-tertiary: var(--ui-ink-3);
+  --text-placeholder: #8E8E93;
+  --text-on-primary: #FFFFFF;
+
+  /* ── Botones Primarios ────────────────────────────────────────────── */
+  --btn-primary-bg: var(--apple-blue);
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover: #0071E3;
+  --btn-primary-shadow: 0 4px 18px rgba(0, 122, 255, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  /* ── Señales Mapeadas a Apple System Colors ───────────────────────── */
+  --ui-focus: var(--apple-blue);
+  --focus-ring: var(--ui-focus);
+
+  --signal-info: var(--apple-blue);
+  --signal-info-dot: var(--apple-blue);
+  --signal-info-bg: rgba(0, 122, 255, 0.12);
+  --signal-info-border: rgba(0, 122, 255, 0.25);
+
+  --signal-success: var(--apple-green);
+  --signal-success-dot: var(--apple-green);
+  --signal-success-bg: rgba(52, 199, 89, 0.12);
+  --signal-success-border: rgba(52, 199, 89, 0.25);
+  --signal-ideal-halo: 0 0 0 3px rgba(52, 199, 89, 0.25);
+
+  --signal-warning: var(--apple-orange);
+  --signal-warning-dot: var(--apple-orange);
+  --signal-warning-bg: rgba(255, 149, 0, 0.12);
+  --signal-warning-border: rgba(255, 149, 0, 0.25);
+
+  --signal-danger: var(--apple-red);
+  --signal-danger-dot: var(--apple-red);
+  --signal-danger-bg: rgba(255, 59, 48, 0.10);
+  --signal-danger-border: rgba(255, 59, 48, 0.25);
+  --ui-danger-hover-bg: rgba(255, 59, 48, 0.12);
+  --ui-danger-hover-text: var(--apple-red-contrast);
+
+  --signal-cyan: var(--apple-cyan);
+  --signal-cyan-border: var(--apple-cyan);
+  --nav-ripple-border: var(--apple-blue);
+  --nav-ripple-glow: 0 0 18px rgba(0, 122, 255, 0.40);
+
+  /* ── Degradados Apple y Resplandores ─────────────────────────────── */
+  --signature-gradient: linear-gradient(135deg, var(--apple-blue) 0%, var(--apple-indigo) 50%, var(--apple-purple) 100%);
+  --signature-glow: 0 0 12px rgba(0, 122, 255, 0.40);
+  --brand-gradient: linear-gradient(135deg, var(--apple-blue), var(--apple-cyan));
+
+  /* ── Chat ─────────────────────────────────────────────────────────── */
+  --chat-bubble-received: rgba(255, 255, 255, 0.60);
+  --chat-bubble-received-text: #1C1C1E;
+  --chat-bubble-sent: var(--apple-blue);
+  --chat-bubble-sent-text: #FFFFFF;
+
+  /* ── Escenas y Superficies Contextuales ──────────────────────────── */
+  --space-bg: #000000;                           /* Espacio del globo / fondo estrellado */
+  --map-bg: #F3F4F6;                             /* Mapa sin cielo estrellado */
+  --map-frame-bg: #E2E8F0;                       /* Marco del mini-mapa (dashboards) */
+  --pin-ring: #FFFFFF;                           /* Aro, punta y punto de los pines del mapa */
+  --pin-label-tint: #000000;                     /* Mezcla con el color de la categoría para el nombre */
+  --pin-label-halo: rgba(255, 255, 255, 0.95);   /* Contorno del nombre sobre el mapa */
+  --modal-scrim: transparent;                    /* Fondo visible detrás de modales */
+  --floating-chip-bg: rgba(255, 255, 255, 0.80); /* Píldoras flotantes sobre el mapa */
+  --table-head-bg: rgba(248, 250, 252, 0.50);
+  --viewer-loading-bg: rgba(0, 0, 0, 0.10);
+  --table-head-border: rgba(255, 255, 255, 0.60);
+  --image-control-bg: rgba(0, 0, 0, 0.60);       /* Botones sobre fotos */
+  --on-accent-border: rgba(255, 255, 255, 0.20); /* Filo sobre botones de color */
+  --on-accent-border-subtle: rgba(255, 255, 255, 0.10);
+
+  /* Botones y buscador HUD sobre cabeceras con imagen */
+  --hud-btn-bg: rgba(0, 0, 0, 0.20);
+  --hud-btn-bg-hover: rgba(0, 0, 0, 0.30);
+  --hud-field-bg: rgba(0, 0, 0, 0.20);
+  --hud-field-bg-focus: rgba(0, 0, 0, 0.30);
+  --hud-border: rgba(255, 255, 255, 0.20);
+  --hud-text: #FFFFFF;
+
+  /* Tarjetas con imagen (lugares y eventos del sidebar) */
+  --media-card-bg: rgba(0, 0, 0, 0.05);
+  --media-card-border: rgba(0, 0, 0, 0.10);
+  --media-card-scrim: rgba(255, 255, 255, 0.40);
+  --media-card-title: #111827;
+  --media-card-meta: #4B5563;
+  --media-placeholder: rgba(0, 0, 0, 0.20);
+  --media-placeholder-icon: rgba(255, 255, 255, 0.30);
+  --media-chip-bg: rgba(0, 0, 0, 0.20);
+  --media-chip-bg-muted: rgba(0, 0, 0, 0.10);
+  --media-chip-border: rgba(0, 0, 0, 0.10);
+  --media-chip-text: #374151;
+  --media-badge-bg: rgba(255, 255, 255, 0.70);
+  --media-badge-border: rgba(0, 0, 0, 0.10);
+  --media-badge-text: #1F2937;
+  --section-label: rgba(255, 255, 255, 0.40);
+  --skeleton-bg: rgba(255, 255, 255, 0.25);
+  --skeleton-border: rgba(255, 255, 255, 0.35);
+  --skeleton-text: #9CA3AF;
+
+  /* ── Brújula del mapa (dial estilo Apple Watch sobre el cristal del botón) ── */
+  --compass-ink: var(--text-primary);
+  --compass-tick: color-mix(in srgb, var(--text-primary) 55%, transparent);
+  --compass-tick-major: var(--text-primary);
+  --compass-tick-fine: color-mix(in srgb, var(--text-primary) 28%, transparent);
+  --compass-north: var(--apple-red);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   MODO OSCURO (Apple Graphite Glass — Base #1C1C1E como Máximo Negro)
+   ══════════════════════════════════════════════════════════════════ */
+.dark, html.dark, [data-theme="dark"] {
+  /* ── 🍎 System Colors Aligned with Component ──────────────────────── */
+  --apple-red: #EF4444;               /* text-red-500 */
+  --apple-orange: #FBBF24;            /* text-amber-400 */
+  --apple-yellow: #FBBF24;            /* text-amber-400 */
+  --apple-green: #22C55E;             /* bg-green-500 */
+  --apple-mint: #2DD4BF;              /* mint */
+  --apple-teal: #14B8A6;              /* teal */
+  --apple-cyan: #38BDF8;              /* cyan */
+  --apple-blue: #2563EB;              /* dark:bg-blue-600 */
+  --apple-indigo: #6366F1;            /* indigo */
+  --apple-purple: #A855F7;            /* purple */
+  --apple-pink: #EC4899;              /* pink */
+  --apple-brown: #A2845E;             /* brown */
+
+  /* ── High Contrast Accents (Dark) ────────────────────────────────── */
+  --apple-red-contrast: #F87171;
+  --apple-orange-contrast: #FCD34D;
+  --apple-yellow-contrast: #FDE68A;
+  --apple-green-contrast: #4ADE80;    /* text-green-400 */
+  --apple-mint-contrast: #5EEAD4;
+  --apple-teal-contrast: #2DD4BF;
+  --apple-cyan-contrast: #7DD3FC;
+  --apple-blue-contrast: #60A5FA;     /* text-blue-400 */
+  --apple-indigo-contrast: #818CF8;
+  --apple-purple-contrast: #C084FC;
+  --apple-pink-contrast: #F472B6;
+  --apple-brown-contrast: #D97706;
+
+  /* ── Superficies y Fondos (Exactos del Componente ChatBot) ──────── */
+  --canvas-bg: #1c1c1e;                           /* Base dark foundation #1c1c1e */
+  --canvas-text: #FFFFFF;                         /* dark:text-white */
+  --ui-field: var(--canvas-bg);
+  --spot-bg: var(--ui-field);
+
+  /* Capas Arquitectónicas visionOS basadas en el Componente:
+     Z-1: dark:bg-[#1c1c1e]/40  (Contenedor Shell / Sidebar)
+     Z-2: dark:bg-[#1c1c1e]/50  (Avatar / Sub-contenedor / Preview)
+     Z-3: bg-white/5            (PlaceCard / Wells / Bento)
+     Z-4: dark:bg-white/[0.08]  (Burbuja Bot / Superficie Táctil)
+     Z-5: dark:bg-blue-600      (Burbuja Usuario / Acción Primaria)
+  */
+  --glass-layer-1: rgba(28, 28, 30, 0.40);
+  --glass-layer-1-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.50), inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
+
+  --glass-layer-2: rgba(28, 28, 30, 0.50);
+  --glass-layer-2-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.40), inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
+
+  --glass-layer-3: rgba(255, 255, 255, 0.07);
+  --glass-layer-3-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+
+  --glass-layer-4: rgba(255, 255, 255, 0.11);
+  --glass-layer-4-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+
+  --glass-layer-5: var(--apple-blue);
+  --glass-layer-5-shadow: 0 4px 16px rgba(37, 99, 235, 0.40);
+
+  /* ── Mapeo Semántico SPOT ────────────────────────────────────────── */
+  --glass-bg: var(--glass-layer-1);              /* dark:bg-[#1c1c1e]/40 */
+  --glass-bg-strong: var(--glass-layer-2);       /* dark:bg-[#1c1c1e]/50 */
+  --ui-inset: var(--glass-layer-3);              /* cards y wells: 7% blanco translúcido */
+  --ui-surface-btn: var(--glass-layer-4);        /* dock navbar, inputs y pastillas táctiles: 11% blanco */
+  --ui-anchor: var(--glass-layer-5);             /* dark:bg-blue-600 */
+
+  /* Interacción y hover */
+  --ui-surface-btn-hover: rgba(255, 255, 255, 0.18);
+  --ui-inset-hover: rgba(255, 255, 255, 0.12);
+  --ui-hover: rgba(255, 255, 255, 0.10);
+  --ui-pressed: rgba(255, 255, 255, 0.22);       /* Píldora activa del dock: visible, translúcida y brillante */
+
+  /* ── Bordes y Separadores (Exactos del Componente) ───────────────── */
+  --glass-border: rgba(255, 255, 255, 0.12);      /* dark:border-white/[0.1] */
+  --glass-border-strong: rgba(255, 255, 255, 0.18);
+  --border-subtle: rgba(255, 255, 255, 0.08);     /* dark:border-white/[0.06] */
+  --border-field: rgba(255, 255, 255, 0.14);      /* borde del input / buscador */
+  --border-field-hover: rgba(255, 255, 255, 0.24);
+  --ui-divider: rgba(255, 255, 255, 0.12);
+
+  /* ── Luces, Sombras y Filtros (Exactos: backdrop-blur-[12px], shadow-2xl) ── */
+  --glass-highlight: rgba(255, 255, 255, 0.10);
+  --glass-highlight-bottom: rgba(28, 28, 30, 0.40);
+  --glass-depth: 0 25px 50px -12px rgba(0, 0, 0, 0.50);
+  --glass-shadow: var(--glass-layer-1-shadow);
+  --glass-card-shadow: var(--glass-layer-2-shadow);
+  --modal-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --ui-surface-btn-shadow: var(--glass-layer-4-shadow);
+  --ui-inset-shadow: var(--glass-layer-3-shadow);
+  --ui-anchor-shadow: var(--glass-layer-5-shadow);
+
+  --glass-specular-top: inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
+  --glass-specular-line: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  --glass-specular-left: linear-gradient(180deg, rgba(255, 255, 255, 0.15), transparent 60%, rgba(255, 255, 255, 0.04));
+  --glass-blur: 12px;                             /* backdrop-blur-[12px] */
+  --glass-backdrop-saturate: 100%;                /* oscuro: sin cambios por ahora */
+  --glass-backdrop-brightness: 1;
+  --glass-mobile-backdrop: blur(8px);
+
+  /* ── Capas de superficie (valores actuales del oscuro) ── */
+  --surface-1: var(--glass-bg);
+  --surface-2: rgba(255, 255, 255, 0.11);
+  --surface-2-hover: rgba(255, 255, 255, 0.18);
+  --surface-2-border: rgba(255, 255, 255, 0.14);
+  --surface-3: rgba(255, 255, 255, 0.22);
+  --glass-saturate: 150%;
+  --overlay-bg: rgba(0, 0, 0, 0.40);              /* bg-black/40 (badge categoría) */
+
+  /* ── Tipografía y Textos (Exactos: dark:text-white, dark:text-gray-400, text-gray-500) ── */
+  --ui-ink: var(--canvas-text);
+  --text-primary: var(--ui-ink);
+  --ui-ink-2: #9CA3AF;                           /* dark:text-gray-400 */
+  --text-secondary: var(--ui-ink-2);
+  --ui-ink-3: #6B7280;                           /* text-gray-500 */
+  --text-tertiary: var(--ui-ink-3);
+  --text-placeholder: #6B7280;
+  --text-on-primary: #FFFFFF;
+
+  /* ── Botones Primarios ────────────────────────────────────────────── */
+  --btn-primary-bg: var(--apple-blue);
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover: #1D4ED8;
+  --btn-primary-shadow: 0 4px 16px rgba(37, 99, 235, 0.40);
+
+  /* ── Foco ─────────────────────────────────────────────────────────── */
+  --ui-focus: var(--apple-blue);
+  --focus-ring: var(--ui-focus);
+
+  /* ── Señales Mapeadas a Accentos del Componente ───────────────────── */
+  --signal-info: var(--apple-blue-contrast);
+  --signal-info-dot: #3B82F6;                     /* text-blue-500 */
+  --signal-info-bg: rgba(59, 130, 246, 0.20);     /* bg-blue-500/20 */
+  --signal-info-border: rgba(96, 165, 250, 0.30);
+
+  --signal-success: var(--apple-green-contrast);
+  --signal-success-dot: var(--apple-green);
+  --signal-success-bg: rgba(34, 197, 94, 0.16);
+  --signal-success-border: rgba(74, 222, 128, 0.30);
+  --signal-ideal-halo: 0 0 12px rgba(34, 197, 94, 0.50);
+
+  --signal-warning: var(--apple-orange);
+  --signal-warning-dot: var(--apple-orange);
+  --signal-warning-bg: rgba(251, 191, 36, 0.16);
+  --signal-warning-border: rgba(251, 191, 36, 0.30);
+
+  --signal-danger: var(--apple-red);
+  --signal-danger-dot: var(--apple-red);
+  --signal-danger-bg: rgba(239, 68, 68, 0.16);
+  --signal-danger-border: rgba(239, 68, 68, 0.30);
+  --ui-danger-hover-bg: rgba(239, 68, 68, 0.20);
+  --ui-danger-hover-text: var(--apple-red-contrast);
+
+  --signal-cyan: var(--apple-cyan);
+  --signal-cyan-border: rgba(56, 189, 248, 0.40);
+  --nav-ripple-border: var(--apple-blue);
+  --nav-ripple-glow: 0 0 16px rgba(37, 99, 235, 0.50);
+
+  /* ── Degradados Apple y Resplandores ─────────────────────────────── */
+  --signature-gradient: linear-gradient(135deg, var(--apple-blue) 0%, var(--apple-indigo) 50%, var(--apple-purple) 100%);
+  --signature-glow: 0 0 14px rgba(37, 99, 235, 0.55);
+  --brand-gradient: linear-gradient(135deg, var(--apple-blue), var(--apple-cyan));
+
+  /* ── Chat (Exactos del Componente ChatBot) ────────────────────────── */
+  --chat-bubble-received: rgba(255, 255, 255, 0.08); /* dark:bg-white/[0.08] */
+  --chat-bubble-received-text: var(--text-primary);
+  --chat-bubble-sent: var(--apple-blue);
+  --chat-bubble-sent-text: #FFFFFF;                  /* text-white */
+
+  /* ── Escenas y Superficies Contextuales ──────────────────────────── */
+  --map-bg: var(--space-bg);
+  --map-frame-bg: var(--space-bg);
+  --pin-ring: #1E2738;
+  --pin-label-tint: #FFFFFF;
+  --pin-label-halo: rgba(18, 24, 38, 0.95);
+  --floating-chip-bg: var(--glass-bg-strong);
+  --table-head-bg: var(--ui-inset);
+  --viewer-loading-bg: var(--ui-inset);
+  --table-head-border: rgba(255, 255, 255, 0.06);
+
+  --hud-btn-bg: rgba(255, 255, 255, 0.08);
+  --hud-btn-bg-hover: rgba(255, 255, 255, 0.14);
+  --hud-field-bg: rgba(255, 255, 255, 0.06);
+  --hud-field-bg-focus: rgba(255, 255, 255, 0.10);
+
+  --media-card-bg: rgba(255, 255, 255, 0.05);
+  --media-card-border: rgba(255, 255, 255, 0.10);
+  --media-card-scrim: transparent;               /* sin velo en oscuro (aspecto actual aprobado) */
+  --media-card-title: var(--canvas-text);
+  --media-card-meta: rgba(255, 255, 255, 0.55);
+  --media-placeholder: var(--ui-inset);
+  --media-chip-bg: rgba(255, 255, 255, 0.08);
+  --media-chip-bg-muted: rgba(255, 255, 255, 0.05);
+  --media-chip-border: rgba(255, 255, 255, 0.15);
+  --media-chip-text: rgba(255, 255, 255, 0.80);
+  --media-badge-bg: var(--glass-bg-strong);
+  --media-badge-border: var(--glass-border);
+  --media-badge-text: var(--canvas-text);
+  --skeleton-bg: rgba(255, 255, 255, 0.04);
+  --skeleton-border: rgba(255, 255, 255, 0.05);
+  --skeleton-text: var(--ui-ink-3);
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   GLASS CARD Y ESPECULARES
+   ══════════════════════════════════════════════════════════════════ */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate, 150%));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate, 150%));
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-card-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before,
+.glass-specular::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--glass-specular-line);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.glass-card::after,
+.glass-specular::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--glass-specular-left);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   SCROLLBAR APPLE TRANSLÚCIDO
+   ══════════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-field);
+  border-radius: 9999px;
+  transition: background-color 150ms ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-field) transparent;
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   ESCALA DE GEOMETRÍA EN COMPUTADORAS (DESKTOP >= 1024px: 90%)
+   En móviles y tablets se mantiene al 100% de su tamaño nativo.
+   ══════════════════════════════════════════════════════════════════ */
+@media (min-width: 1024px) {
+  :root {
+    --ui-pad: 5.4px;
+    --ui-btn: 39.6px;
+    --ui-dock-radius: 25.2px;
+    --ui-panel-radius: 25.2px;
+    --ui-inner-radius: 14.4px;
+    --ui-chip-radius: 7.2px;
+  }
+}
+

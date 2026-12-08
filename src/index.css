@@ -1,0 +1,264 @@
+@import './styles/theme.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* Memoria Spot UI — capa de componentes. Pegar en el CSS principal DESPUÉS de @tailwind (Tailwind 3 rechaza @layer en un archivo importado aparte).
+   Requiere assets/theme.css importado antes de @tailwind y assets/tailwind.config.js. Fuente: Memoria-Radar src/index.css. */
+@layer base {
+  /* Defaults en elementos semánticos HTML */
+  h1 { @apply text-title font-semibold tracking-tight leading-tight; }
+  h2 { @apply text-heading font-semibold tracking-tight leading-tight; }
+  h3 { @apply text-subheading font-semibold tracking-tight; }
+  h4 { @apply text-lg font-semibold tracking-tight; }
+  h5, h6 { @apply text-base font-semibold; }
+  p  { @apply text-body font-normal leading-relaxed; }
+  small { @apply text-caption font-medium tracking-wider; }
+
+  /* Inputs y textareas */
+  input:not([type="range"]),
+  textarea,
+  select {
+    @apply text-body font-normal;
+  }
+
+  /* Botones: texto semibold por defecto */
+  button {
+    @apply font-semibold;
+  }
+}
+
+/*
+  Previene auto-zoom en iOS Safari y Android Chrome.
+  El navegador hace zoom automático cuando font-size < 16px al enfocar
+  un input/textarea/select. Con !important sobreescribimos cualquier
+  clase de Tailwind (text-sm, text-xs, etc.) en pantallas táctiles.
+*/
+@media screen and (max-width: 767px) {
+  input:not([type="range"]),
+  textarea,
+  select {
+    font-size: 1rem !important; /* 16px — umbral mínimo anti-zoom */
+  }
+}
+
+/*
+  Escala la UI general en computadoras de escritorio (desktop) al 90%.
+  En mobile (<768px) y tablets (768px a 1023px) se mantiene al 100% (16px).
+  En desktop (>=1024px) ajusta la raíz rem a 90% (14.4px) para reducir
+  armónicamente toda la escala tipográfica, paddings, margins, gaps y dimensiones.
+*/
+@media screen and (min-width: 1024px) {
+  html {
+    font-size: 90%;
+  }
+}
+
+@layer components {
+  /* ── Titulares ────────────────────────────────────────── */
+  .t-display    { @apply text-display font-semibold tracking-tighter leading-none; }
+  .t-title      { @apply text-title font-semibold tracking-tight leading-tight; }
+  .t-heading    { @apply text-heading font-semibold tracking-tight leading-tight; }
+  .t-subheading { @apply text-subheading font-semibold tracking-tight; }
+
+  /* ── Cuerpo ───────────────────────────────────────────── */
+  .t-body       { @apply text-body font-normal leading-relaxed; }
+  .t-body-muted { @apply text-body font-normal leading-relaxed text-gray-500 dark:text-gray-400; }
+
+  /* ── UI Chrome ────────────────────────────────────────── */
+  .t-label      { @apply text-label font-semibold tracking-wider uppercase; }
+  .t-caption    { @apply text-caption font-medium tracking-widest; }
+  .t-button     { @apply text-sm font-semibold tracking-wide; }
+  .t-badge      { @apply text-caption font-semibold tracking-widest uppercase; }
+
+  /* ── Superficies Glass (Memoria Spot UI — Apple Liquid Glass 5 Capas) ── */
+  .glass {
+    background-color: var(--glass-layer-1);
+    border-color: var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate, 150%));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate, 150%));
+    color: var(--text-primary);
+    box-shadow: var(--glass-layer-1-shadow);
+  }
+
+  .glass-modal {
+    background-color: var(--glass-layer-2);
+    border-color: var(--glass-border-strong);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate, 150%));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate, 150%));
+    color: var(--text-primary);
+    box-shadow: var(--glass-layer-2-shadow);
+  }
+
+  .glass-inset {
+    background-color: var(--glass-layer-3);
+    border-color: var(--border-subtle);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    box-shadow: var(--glass-layer-3-shadow);
+  }
+
+  /* Clases de utilidad para las 5 capas arquitectónicas visionOS */
+  .glass-layer-1 {
+    background-color: var(--glass-layer-1);
+    border-color: var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate, 150%));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate, 150%));
+    box-shadow: var(--glass-layer-1-shadow);
+  }
+
+  .glass-layer-2 {
+    background-color: var(--glass-layer-2);
+    border-color: var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate, 150%));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate, 150%));
+    box-shadow: var(--glass-layer-2-shadow);
+  }
+
+  .glass-layer-3 {
+    background-color: var(--glass-layer-3);
+    border-color: var(--border-subtle);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    box-shadow: var(--glass-layer-3-shadow);
+  }
+
+  .glass-layer-4 {
+    background-color: var(--glass-layer-4);
+    border-color: var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    box-shadow: var(--glass-layer-4-shadow);
+  }
+
+  .glass-layer-5 {
+    background-color: var(--glass-layer-5);
+    border-color: var(--glass-border);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+    box-shadow: var(--glass-layer-5-shadow);
+  }
+
+  /* ── Botones Apple SwiftUI ─────────────────────────────────────── */
+  .btn-apple-blue {
+    background-color: var(--apple-blue);
+    color: var(--text-on-primary);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--apple-blue) 40%, transparent);
+  }
+  .btn-apple-blue:hover { opacity: 0.92; }
+
+  .btn-apple-green {
+    background-color: var(--apple-green);
+    color: var(--text-on-primary);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--apple-green) 40%, transparent);
+  }
+  .btn-apple-green:hover { opacity: 0.92; }
+
+  .btn-apple-orange {
+    background-color: var(--apple-orange);
+    color: var(--text-on-primary);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--apple-orange) 40%, transparent);
+  }
+  .btn-apple-orange:hover { opacity: 0.92; }
+
+  .btn-apple-red {
+    background-color: var(--apple-red);
+    color: var(--text-on-primary);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--apple-red) 40%, transparent);
+  }
+  .btn-apple-red:hover { opacity: 0.92; }
+
+  .btn-apple-indigo {
+    background-color: var(--apple-indigo);
+    color: var(--text-on-primary);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--apple-indigo) 40%, transparent);
+  }
+  .btn-apple-indigo:hover { opacity: 0.92; }
+
+  .btn-apple-cyan {
+    background-color: var(--apple-cyan);
+    color: var(--text-on-primary);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--apple-cyan) 40%, transparent);
+  }
+  .btn-apple-cyan:hover { opacity: 0.92; }
+}
+
+/* ── Material Liquid Glass + capas ──────────────────────────────────────
+   Las superficies de cristal (capa 1) saturan y aclaran lo que tienen detrás.
+   Dentro de ellas, los controles son capa 2 y lo seleccionado capa 3
+   (tokens --surface-* de theme.css). Los botones flotantes sobre el mapa
+   quedan fuera de esta regla y siguen siendo cristal suelto. */
+[class*="bg-[var(--glass-bg"] {
+  --tw-backdrop-saturate: saturate(var(--glass-backdrop-saturate));
+  --tw-backdrop-brightness: brightness(var(--glass-backdrop-brightness));
+  --ui-surface-btn: var(--surface-2);
+  --ui-surface-btn-hover: var(--surface-2-hover);
+  --border-field: var(--surface-2-border);
+  --ui-pressed: var(--surface-3);
+}
+
+/* ── iOS Safari backdrop-filter outline boundary glitch fix ── */
+.safari-backdrop-fix { isolation: isolate; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform: translate3d(0,0,0); will-change: transform; }
+
+/* ── Optimización de rendimiento para móviles (gama media / baja) ── */
+@media (max-width: 768px) {
+  /* Desenfoque limitado en móviles; el valor (y el material claro) vive en --glass-mobile-backdrop */
+  .backdrop-blur-3xl,
+  .backdrop-blur-2xl,
+  .backdrop-blur-xl,
+  .backdrop-blur-\[24px\],
+  .backdrop-blur-\[32px\] {
+    -webkit-backdrop-filter: var(--glass-mobile-backdrop) !important;
+    backdrop-filter: var(--glass-mobile-backdrop) !important;
+  }
+}
+/* ── Movimiento: resorte Apple + shim de tailwindcss-animate ── */
+.ease-spring { transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.transition-spring { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.transition-smooth { transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
+.animate-spring-in { animation: spring-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+@keyframes spring-in {
+  0% { transform: scale(0.92) translateY(8px); opacity: 0; }
+  50% { transform: scale(1.02) translateY(-2px); }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+.animate-in {
+  animation-duration: 300ms;
+  /* backwards: al terminar no retiene opacity/transform, que anularían el backdrop-filter de los hijos */
+  animation-fill-mode: backwards;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.fade-in { animation-name: fade-in; }
+.zoom-in-95 { animation-name: zoom-in-95; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zoom-in-95 { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .animate-in, .animate-spring-in { animation-duration: 1ms; }
+}
+/* Barra de progreso de historias (MediaViewer con duration). */
+@keyframes barra-historia { from { width: 0; } to { width: 100%; } }
+
+/* ── Foco: los campos usan foco neutro (solo cambia el borde, sin halo); los botones conservan su anillo. ── */
+@media (forced-colors: none) {
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"], [type="hidden"]),
+    textarea,
+    select
+  ):focus {
+    --tw-ring-shadow: 0 0 #0000 !important;
+    --tw-ring-offset-shadow: 0 0 #0000 !important;
+    outline: none !important;
+  }
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"], [type="hidden"]),
+    textarea,
+    select
+  ):focus-visible:not(:invalid):not([aria-invalid="true"]) {
+    border-color: var(--border-field-hover) !important;
+  }
+}
+
+/* ── Modales (useModalMotion): sin barras de scroll mientras se abren o cierran; el scroll sigue funcionando. ── */
+[data-modal-motion],
+[data-modal-motion] * { -ms-overflow-style: none; scrollbar-width: none; }
+[data-modal-motion]::-webkit-scrollbar,
+[data-modal-motion] *::-webkit-scrollbar { display: none; }
